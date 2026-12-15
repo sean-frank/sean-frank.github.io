@@ -1,9 +1,9 @@
 ---
 layout: recipe
 name: Chicken thighs with broccoli in the drippings and leftover rice
-description: "One serving of skillet chicken thighs with broccoli sauteed in the drippings over leftover Instant Pot rice, with salsa. Butter only, never seed oils."
-date: 2026-11-18
-today: false
+description: "One serving of skillet chicken thighs with broccoli sauteed in the drippings over Instant Pot rice. Butter only, never seed oils."
+date: 2026-12-15
+today: true
 yield: "1 serving"
 prep_time: PT5M
 cook_time: PT25M
@@ -23,8 +23,7 @@ ingredients:
   - 1 teaspoon salted butter
   - 2 cups frozen broccoli florets
   - 1 to 2 tablespoons water
-  - About 1/2 cup cooked Instant Pot rice from Tuesday
-  - Salsa
+  - About 1/2 cup cooked Instant Pot rice (1 cup rinsed rice and 1 cup water, High 4 minutes, 10-minute natural release, if no frozen portion)
 steps:
   - name: Season the chicken
     text: >-
@@ -56,7 +55,6 @@ steps:
       browned edges. Start a 5-minute Broccoli timer.
   - name: Plate and serve
     text: >-
-      Warm about 1/2 cup cooked rice for about 1 minute (the microwave is
-      fine for the rice only) and put it in a bowl. Top with the chicken and
-      broccoli, then add salsa.
+      Warm about 1/2 cup cooked rice in a covered bowl with a splash of water for 1 to 2 minutes and put it in a bowl. Top with the chicken and
+      broccoli.
 ---
