@@ -15,7 +15,6 @@ test("HomeView recipe book list, filter, search, and recipe page", async ({ page
   expect(chickenCount).toBeGreaterThan(0);
   expect(chickenCount).toBeLessThan(total);
   await expect(page.getByRole("link", { name: /chicken thighs/i }).first()).toBeVisible();
-
   await page.getByRole("button", { name: "All proteins" }).click();
   await page.getByRole("button", { name: "Instant Pot" }).click();
   await expect(page.getByRole("link", { name: /spaghetti/i }).first()).toBeVisible();

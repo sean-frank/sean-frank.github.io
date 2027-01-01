@@ -1,66 +1,56 @@
 ---
-name: Chicken thighs with broccoli and rice
+name: Seared chicken thighs with rice and broccoli
 dish: chicken-broccoli-rice
-description: "One serving of skillet chicken thighs with broccoli sauteed in the drippings over Instant Pot rice. Butter only, never seed oils."
-date: 2026-12-15
+description: "One serving of chicken thighs seared in the Instant Pot, with microwave rice and toaster-oven roasted broccoli. About 25 to 30 minutes total."
+date: 2026-11-04
 yield: "1 serving"
 prep_time: PT5M
 cook_time: PT25M
 total_time: PT30M
 protein: Chicken
 methods:
-  - Skillet
-keywords: weeknight, chicken thighs, broccoli, rice
+  - Instant Pot
+  - Toaster oven
+  - Microwave
+keywords: weeknight, chicken thighs, broccoli, microwave rice
 image: /assets/cook/chicken-thighs-broccoli-rice.jpg
-image_alt: Skillet chicken thighs with broccoli and rice
+image_alt: Seared chicken thighs with rice and broccoli
 redirect_from:
   - /cook/seared-chicken-thighs-rice-broccoli/
   - /cook/skillet-chicken-broccoli-rice/
 tools:
-  - Skillet
-  - Instant-read thermometer
+  - Instant Pot
+  - Toaster oven
+  - Microwave
 ingredients:
-  - 10 oz boneless chicken thighs, thawed
-  - Salt
-  - Pepper
-  - Garlic powder
-  - Crushed red pepper
-  - 1 teaspoon salted butter
-  - 2 cups frozen broccoli florets
-  - 1 to 2 tablespoons water
-  - About 1/2 cup cooked Instant Pot rice (1 cup rinsed rice and 1 cup water, High 4 minutes, 10-minute natural release, if no frozen portion)
+  - 10 oz chicken thighs, thawed in the fridge
+  - 3 Tbsp rice
+  - 6 Tbsp water
+  - 2 cups frozen broccoli
+  - 1 tsp salted butter
+  - Garlic powder, salt, pepper, crushed red pepper
 steps:
+  - name: Preheat the oven
+    text: Preheat the toaster oven to 425°F.
+  - name: Microwave the rice
+    text: >-
+      Rinse 3 Tbsp rice. Put it in a microwave-safe bowl with 6 Tbsp water,
+      loosely covered. Microwave on High 4 to 5 minutes to a boil, then at
+      50% power for 10 minutes. Rest covered 5 minutes, then fluff.
+  - name: Roast the broccoli
+    text: >-
+      Toss 2 cups frozen broccoli with salt, pepper, and garlic powder.
+      Roast at 425°F about 15 minutes, flipping halfway.
   - name: Season the chicken
     text: >-
-      Pat 10 oz thawed chicken thighs dry. Season them with salt, pepper,
-      garlic powder, and crushed red pepper.
-  - name: Melt the butter
+      About 3 minutes after the broccoli goes in, pat the thighs dry and
+      season with garlic powder, salt, pepper, and crushed red pepper.
+  - name: Sear the thighs
     text: >-
-      Heat a skillet over medium-high heat and melt 1 teaspoon salted butter.
-      Use butter only, never seed oils.
-  - name: Sear the first side
+      Set the Instant Pot to Sauté (Normal), lid off. Melt 1 tsp butter.
+      Sear the thighs 5 to 6 minutes a side without moving them, until
+      165°F inside.
+  - name: Rest and plate
     text: >-
-      Lay the thighs in the skillet and sear the first side for 5 to 6
-      minutes without moving them. Start a 6-minute First side timer.
-  - name: Sear the second side
-    text: >-
-      Flip the thighs and sear the second side for 5 to 6 minutes, until the
-      thickest part reads 165 F. Start a 6-minute Second side timer.
-  - name: Rest the chicken
-    text: >-
-      Move the chicken to a plate and let it rest for 5 minutes. Start a
-      5-minute Rest timer.
-  - name: Add the broccoli
-    text: >-
-      Add 2 cups frozen broccoli florets and 1 to 2 tablespoons water to the
-      same skillet. Scrape up the browned bits. Never microwave the broccoli.
-  - name: Saute the broccoli
-    text: >-
-      Stir the broccoli for 4 to 6 minutes, until it is tender with some
-      browned edges. Start a 5-minute Broccoli timer.
-  - name: Plate and serve
-    text: >-
-      Warm about 1/2 cup cooked rice in a covered bowl with a splash of water
-      for 1 to 2 minutes and put it in a bowl. Top with the chicken and
-      broccoli.
+      Rest the chicken 3 minutes. Plate it over the rice with the broccoli.
 ---
