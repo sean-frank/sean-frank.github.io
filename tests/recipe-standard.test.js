@@ -97,7 +97,7 @@ test("planted violation: title has parentheses", () => {
 });
 
 test("planted violation: title has a colon", () => {
-  const text = VALID.replace("title: Beef Chili Bowl", "title: Beef Chili: Bowl");
+  const text = VALID.replace("title: Beef Chili Bowl", 'title: "Beef Chili: Bowl"');
   assertFails(check("beef-chili-bowl", text), "parentheses, a colon, or a dash");
 });
 
@@ -180,6 +180,40 @@ test("planted violation: image path is not /assets/cook/<slug>.jpg", () => {
 
 test("planted violation: image file is missing", () => {
   assertFails(check("beef-chili-bowl", VALID, false), "image file is missing");
+});
+
+test("regression: a folded > description with two sentences fails", () => {
+  const first = "A bowl of beef chili with beans and a long weeknight note that keeps going today.";
+  let second = "It also hides a second sentence so the published text is 174 characters.";
+  while (`${first} ${second}`.length < 174) second += "x";
+  const published = `${first} ${second}`;
+  assert.equal(published.length, 174);
+  const text = VALID.replace(
+    "description: A bowl of beef chili with beans.",
+    `description: >\n  ${first}\n  ${second}`
+  );
+  const errors = check("beef-chili-bowl", text);
+  assertFails(errors, "over 120 characters");
+  assertFails(errors, "more than one sentence");
+});
+
+test("regression: a literal | description with two sentences fails", () => {
+  const text = VALID.replace(
+    "description: A bowl of beef chili with beans.",
+    "description: |\n  A bowl of beef chili with beans.\n  It has a second sentence."
+  );
+  const errors = check("beef-chili-bowl", text);
+  assertFails(errors, "more than one sentence");
+});
+
+test("regression: a multi-line step fails for length and timer form", () => {
+  const text = VALID.replace(
+    "  - Brown 6 oz ground beef for 8 min.",
+    "  - Brown the beef in the pot until it is cooked through and no pink\n    remains anywhere in the pan while you stir often and keep the heat steady for 8 minutes."
+  );
+  const errors = check("beef-chili-bowl", text);
+  assertFails(errors, "over 25 words");
+  assertFails(errors, 'timer must be written as "N min"');
 });
 
 test("apostrophe-s is allowed in Title Case", () => {

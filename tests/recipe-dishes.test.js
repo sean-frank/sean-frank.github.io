@@ -2,14 +2,13 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
-const { checkCookDir, frontMatterBlock } = require("../scripts/recipe-standard");
+const {
+  checkCookDir,
+  frontMatterBlock,
+  parseFrontMatter,
+} = require("../scripts/recipe-standard");
 
 const cookDir = path.join(__dirname, "..", "_cook");
-
-function field(fm, key) {
-  const match = fm.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
-  return match ? match[1].trim().replace(/^["']|["']$/g, "") : "";
-}
 
 test("each dish has exactly one recipe and no method variants", () => {
   const files = fs.readdirSync(cookDir).filter((name) => name.endsWith(".md"));
@@ -17,9 +16,10 @@ test("each dish has exactly one recipe and no method variants", () => {
   const dishes = new Map();
   for (const name of files) {
     const fm = frontMatterBlock(fs.readFileSync(path.join(cookDir, name), "utf8"));
-    const dish = field(fm, "dish");
+    const data = parseFrontMatter(fm);
+    const dish = data.dish == null ? "" : String(data.dish).trim();
     assert.ok(dish, `${name} is missing dish`);
-    assert.equal(/^variants:/m.test(fm), false, `${name} still has variants`);
+    assert.equal(data.variants != null, false, `${name} still has variants`);
     assert.equal(dishes.has(dish), false, `duplicate dish ${dish}`);
     dishes.set(dish, name);
   }

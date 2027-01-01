@@ -12,6 +12,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const yaml = require("js-yaml");
 
 const REQUIRED_ORDER = [
   "title",
@@ -117,23 +118,6 @@ function kebabTitle(title) {
     .replace(/^-+|-+$/g, "");
 }
 
-function unquote(value) {
-  const trimmed = String(value).trim();
-  if (
-    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-    (trimmed.startsWith("'") && trimmed.endsWith("'"))
-  ) {
-    return trimmed.slice(1, -1);
-  }
-  return trimmed;
-}
-
-function coerce(value) {
-  if (value === "") return "";
-  if (/^-?\d+$/.test(value)) return Number(value);
-  return value;
-}
-
 function frontMatterBlock(text) {
   const match = String(text).match(/^---\n([\s\S]*?)\n---/);
   return match ? match[1] : "";
@@ -149,46 +133,11 @@ function frontMatterKeys(fm) {
 }
 
 function parseFrontMatter(fm) {
-  const data = {};
-  const lines = fm.split("\n");
-  let i = 0;
-  while (i < lines.length) {
-    const line = lines[i];
-    if (!line.trim() || line.trim().startsWith("#")) {
-      i += 1;
-      continue;
-    }
-    const keyMatch = line.match(/^([A-Za-z0-9_]+):\s*(.*)$/);
-    if (!keyMatch) {
-      i += 1;
-      continue;
-    }
-    const key = keyMatch[1];
-    const rest = keyMatch[2];
-    if (rest === "" || rest === "|" || rest === ">") {
-      const items = [];
-      const nested = {};
-      let sawNested = false;
-      i += 1;
-      while (i < lines.length && /^\s+/.test(lines[i])) {
-        const itemLine = lines[i];
-        const listMatch = itemLine.match(/^\s+-\s+(.*)$/);
-        if (listMatch) {
-          items.push(coerce(unquote(listMatch[1])));
-        } else {
-          const nestedMatch = itemLine.match(/^\s+([A-Za-z0-9_]+):\s*(.*)$/);
-          if (nestedMatch) {
-            sawNested = true;
-            nested[nestedMatch[1]] = coerce(unquote(nestedMatch[2]));
-          }
-        }
-        i += 1;
-      }
-      data[key] = items.length ? items : sawNested ? nested : [];
-      continue;
-    }
-    data[key] = coerce(unquote(rest));
-    i += 1;
+  // Use a real YAML parser so folded (>), literal (|), and continued
+  // values match what Jekyll publishes, not just the first source line.
+  const data = yaml.load(fm);
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("front matter is not a mapping");
   }
   return data;
 }
@@ -364,7 +313,13 @@ function checkRecipeSource(slug, text, options = {}) {
     return errors;
   }
   const keys = frontMatterKeys(fm);
-  const data = parseFrontMatter(fm);
+  let data;
+  try {
+    data = parseFrontMatter(fm);
+  } catch (error) {
+    errors.push(`${label}: front matter is not valid YAML (${error.message})`);
+    return errors;
+  }
   checkFieldOrder(keys, errors, label);
   checkTitle(data.title, data.method, errors, label);
 
@@ -374,7 +329,7 @@ function checkRecipeSource(slug, text, options = {}) {
     );
   }
 
-  const description = data.description == null ? "" : String(data.description);
+  const description = data.description == null ? "" : String(data.description).trim();
   if (description.length > 120) {
     errors.push(`${label}: description is over 120 characters (${description.length})`);
   }

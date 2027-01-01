@@ -7,6 +7,7 @@
     "test:cook": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0"
+    "@playwright/test": "^1.57.0",
+    "js-yaml": "5.7.0"
   }
 }

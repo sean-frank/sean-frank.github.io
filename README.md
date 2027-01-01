@@ -34,7 +34,7 @@ Keep one recipe per dish, and only the most efficient cooking method for that di
 
 ### Recipe book standard
 
-CI enforces the title and layout rules below. Image content and house style are not checked; CI only requires the path `/assets/cook/<slug>.jpg` and that the file is present.
+CI enforces the title and layout rules below. It parses front matter as YAML, so folded (`>`), literal (`|`), and continued values are checked as Jekyll publishes them. Image content and house style are not checked; CI only requires the path `/assets/cook/<slug>.jpg` and that the file is present.
 
 **Title.** Title Case, including a possessive `'s` (`Sean's Steak Dinner`). 40 characters max. At most 3 parts, split on commas and `&`. No filler words (`easy`, `best`, `quick`, `one-pot`, `with`, `all`). No parentheses, colons, or dashes. The file slug is the kebab-case title (`Sean's Steak Dinner` → `seans-steak-dinner`). A method or appliance name (`Instant Pot`, `skillet`, `air fryer`, `toaster oven`, `microwave`, `oven`, `grill`, `slow cooker`) may appear in the title only when `method` lists that one method and nothing else. `Instant Pot Spaghetti` is valid when the method is only Instant Pot, and invalid when the method also lists skillet.
 
