@@ -56,30 +56,6 @@ layout: cook
     </ol>
   </section>
 
-  {%- if page.variants and page.variants.size > 0 -%}
-  <section aria-labelledby="variants-heading">
-    <h2 id="variants-heading">Other versions</h2>
-    {%- for variant in page.variants -%}
-    <article class="recipe-variant">
-      <h3>{{ variant.name | escape }}</h3>
-      {%- if variant.note -%}
-      <p>{{ variant.note | escape }}</p>
-      {%- endif -%}
-      {%- if variant.ingredients -%}
-      <p><strong>Ingredients:</strong> {{ variant.ingredients | join: "; " | escape }}</p>
-      {%- endif -%}
-      {%- if variant.steps -%}
-      <ol>
-        {%- for step in variant.steps -%}
-        <li>{{ step | escape }}</li>
-        {%- endfor -%}
-      </ol>
-      {%- endif -%}
-    </article>
-    {%- endfor -%}
-  </section>
-  {%- endif -%}
-
   <p class="recipe-more"><a href="{{ '/cook/' | relative_url }}">All recipes</a></p>
 </article>
 <script type="application/ld+json">

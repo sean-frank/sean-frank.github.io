@@ -24,5 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Validate recipe JSON-LD
         run: npm run validate:recipes
+      - name: One recipe per dish
+        run: npm run test:dishes
       - name: HomeView recipe book
         run: npm run test:cook
