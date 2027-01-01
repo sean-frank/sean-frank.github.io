@@ -14,7 +14,7 @@ test("HomeView recipe book list, filter, search, and recipe page", async ({ page
   const chickenCount = await cards.count();
   expect(chickenCount).toBeGreaterThan(0);
   expect(chickenCount).toBeLessThan(total);
-  await expect(page.getByRole("link", { name: /chicken thighs/i }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /chicken thigh/i }).first()).toBeVisible();
   await page.getByRole("button", { name: "All proteins" }).click();
   await page.getByRole("button", { name: "Instant Pot" }).click();
   await expect(page.getByRole("link", { name: /spaghetti/i }).first()).toBeVisible();
@@ -22,16 +22,16 @@ test("HomeView recipe book list, filter, search, and recipe page", async ({ page
   await page.getByRole("button", { name: "All methods" }).click();
   await page.getByLabel("Search recipes").fill("NY strip");
   await expect(cards).toHaveCount(1);
-  await page.getByRole("link", { name: /NY strip/i }).click();
+  await page.getByRole("link", { name: /Sean's Steak Dinner/i }).click();
 
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("NY strip");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Sean's Steak Dinner");
   await expect(page.getByRole("heading", { name: "Ingredients" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Steps" })).toBeVisible();
 
   const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
   const recipe = JSON.parse(jsonLd);
   expect(recipe["@type"]).toBe("Recipe");
-  expect(recipe.name).toMatch(/NY strip/);
+  expect(recipe.name).toMatch(/Sean's Steak Dinner/);
   expect(recipe.image).toMatch(/^https:\/\/seanpfrank\.com\//);
   expect(recipe.author.name).toBe("Sean Frank");
 });
@@ -44,17 +44,23 @@ test("/cook/today/ still resolves to the recipe book", async ({ page }) => {
 
 test("retired method URLs redirect to the surviving dish", async ({ page }) => {
   const redirects = {
-    "/cook/beef-rice-bowl/": /\/cook\/taco-rice-bowl\/$/,
-    "/cook/beef-taco-bowl/": /\/cook\/taco-rice-bowl\/$/,
-    "/cook/instant-pot-taco-rice-bowl/": /\/cook\/taco-rice-bowl\/$/,
-    "/cook/taco-rice-bowl-roasted/": /\/cook\/taco-rice-bowl\/$/,
-    "/cook/seared-chicken-thighs-rice-broccoli/": /\/cook\/chicken-thighs-broccoli-rice\/$/,
-    "/cook/skillet-chicken-broccoli-rice/": /\/cook\/chicken-thighs-broccoli-rice\/$/,
-    "/cook/skillet-meat-sauce-spaghetti/": /\/cook\/one-pot-meat-sauce-spaghetti\/$/,
+    "/cook/taco-rice-bowl/": "/cook/beef-taco-rice-bowl/",
+    "/cook/beef-rice-bowl/": "/cook/beef-taco-rice-bowl/",
+    "/cook/beef-taco-bowl/": "/cook/beef-taco-rice-bowl/",
+    "/cook/instant-pot-taco-rice-bowl/": "/cook/beef-taco-rice-bowl/",
+    "/cook/taco-rice-bowl-roasted/": "/cook/beef-taco-rice-bowl/",
+    "/cook/chicken-thighs-broccoli-rice/": "/cook/chicken-thigh-bowl/",
+    "/cook/seared-chicken-thighs-rice-broccoli/": "/cook/chicken-thigh-bowl/",
+    "/cook/skillet-chicken-broccoli-rice/": "/cook/chicken-thigh-bowl/",
+    "/cook/one-pot-meat-sauce-spaghetti/": "/cook/instant-pot-spaghetti/",
+    "/cook/skillet-meat-sauce-spaghetti/": "/cook/instant-pot-spaghetti/",
+    "/cook/skillet-ny-strip/": "/cook/seans-steak-dinner/",
   };
   for (const [from, to] of Object.entries(redirects)) {
-    await page.goto(from);
-    await expect(page).toHaveURL(to);
+    // redirect_from emits an absolute site.url hop; stay on the local build.
+    const html = await (await page.request.get(from)).text();
+    expect(html).toContain(to);
+    await page.goto(to);
     await expect(page.getByRole("heading", { name: "Ingredients" })).toBeVisible();
   }
 });

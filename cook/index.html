@@ -6,7 +6,7 @@ permalink: /cook/
 sitemap: false
 robots: noindex, nofollow
 ---
-{%- assign recipes = site.cook | sort: "name" -%}
+{%- assign recipes = site.cook | sort: "title" -%}
 <div class="cook-book">
   <h1>Recipe book</h1>
 
@@ -45,8 +45,16 @@ robots: noindex, nofollow
   {%- else -%}
   <ul class="cook-cards">
     {%- for recipe in recipes -%}
-    {%- assign method_attr = recipe.methods | join: "|" | downcase -%}
-    {%- capture search_blob -%}{{ recipe.name }} {{ recipe.description }} {{ recipe.protein }} {{ recipe.methods | join: " " }} {{ recipe.ingredients | join: " " }} {{ recipe.keywords }}{%- endcapture -%}
+    {%- assign method_attr = recipe.method | join: "|" | downcase -%}
+    {%- if method_attr == "" -%}{%- assign method_attr = recipe.method | downcase -%}{%- endif -%}
+    {%- assign method_label = recipe.method | join: ", " -%}
+    {%- if method_label == "" -%}{%- assign method_label = recipe.method -%}{%- endif -%}
+    {%- if recipe.servings == 1 -%}
+      {%- assign servings_label = "1 serving" -%}
+    {%- else -%}
+      {%- assign servings_label = recipe.servings | append: " servings" -%}
+    {%- endif -%}
+    {%- capture search_blob -%}{{ recipe.title }} {{ recipe.description }} {{ recipe.protein }} {{ method_label }} {{ recipe.ingredients | join: " " }} {{ recipe.keywords }}{%- endcapture -%}
     <li data-recipe-card
         data-protein="{{ recipe.protein | downcase | escape }}"
         data-methods="{{ method_attr | escape }}"
@@ -54,8 +62,8 @@ robots: noindex, nofollow
       <a class="cook-card" href="{{ recipe.url | relative_url }}">
         <img src="{{ recipe.image | relative_url }}" alt="" width="72" height="54">
         <span>
-          <strong>{{ recipe.name | escape }}</strong>
-          <span>{{ recipe.protein | escape }} · {{ recipe.methods | join: ", " | escape }} · {{ recipe.yield | escape }}</span>
+          <strong>{{ recipe.title | escape }}</strong>
+          <span>{{ recipe.protein | escape }} · {{ method_label | escape }} · {{ servings_label | escape }}</span>
         </span>
       </a>
     </li>

@@ -1,32 +1,35 @@
 ---
 layout: cook
 ---
-{%- capture prep_label %}{% include iso-duration.html duration=page.prep_time %}{% endcapture -%}
-{%- capture cook_label %}{% include iso-duration.html duration=page.cook_time %}{% endcapture -%}
-{%- capture total_label %}{% include iso-duration.html duration=page.total_time %}{% endcapture -%}
-{%- assign prep_label = prep_label | strip -%}
-{%- assign cook_label = cook_label | strip -%}
-{%- assign total_label = total_label | strip -%}
 {%- assign recipe_image = page.image | absolute_url -%}
+{%- assign method_list = page.method | join: ", " -%}
+{%- if method_list == "" -%}{%- assign method_list = page.method -%}{%- endif -%}
+{%- assign equipment_list = page.equipment | join: ", " -%}
+{%- if equipment_list == "" -%}{%- assign equipment_list = page.equipment -%}{%- endif -%}
+{%- if page.servings == 1 -%}
+  {%- assign servings_label = "1 serving" -%}
+{%- else -%}
+  {%- assign servings_label = page.servings | append: " servings" -%}
+{%- endif -%}
 <article class="recipe">
   <header>
-    <h1>{{ page.name | escape }}</h1>
+    <h1>{{ page.title | escape }}</h1>
     {%- if page.description -%}
     <p class="recipe-summary">{{ page.description | escape }}</p>
     {%- endif -%}
-    <img class="recipe-photo" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.name | escape }}" width="1200" height="900">
+    <img class="recipe-photo" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1200" height="900">
     <p class="recipe-meta">
-      <span>{{ page.yield | escape }}</span>
+      <span>{{ servings_label | escape }}</span>
       <span aria-hidden="true"> · </span>
-      <span>Prep <time datetime="{{ page.prep_time | escape }}">{{ prep_label | escape }}</time></span>
+      <span>Prep <time datetime="PT{{ page.prep_time }}M">{{ page.prep_time }} min</time></span>
       <span aria-hidden="true"> · </span>
-      <span>Cook <time datetime="{{ page.cook_time | escape }}">{{ cook_label | escape }}</time></span>
+      <span>Cook <time datetime="PT{{ page.cook_time }}M">{{ page.cook_time }} min</time></span>
       <span aria-hidden="true"> · </span>
-      <span>Total <time datetime="{{ page.total_time | escape }}">{{ total_label | escape }}</time></span>
+      <span>Total <time datetime="PT{{ page.total_time }}M">{{ page.total_time }} min</time></span>
     </p>
-    <p class="recipe-tags">{{ page.protein | escape }} · {{ page.methods | join: ", " | escape }} · {{ page.cuisine | escape }}</p>
-    {%- if page.tools and page.tools.size > 0 -%}
-    <p class="recipe-tools">Tools: {{ page.tools | join: ", " | escape }}</p>
+    <p class="recipe-tags">{{ page.protein | escape }} · {{ method_list | escape }} · {{ page.cuisine | escape }}</p>
+    {%- if equipment_list != "" -%}
+    <p class="recipe-tools">Tools: {{ equipment_list | escape }}</p>
     {%- endif -%}
   </header>
 
@@ -48,13 +51,23 @@ layout: cook
     <h2 id="steps-heading">Steps</h2>
     <ol class="recipe-steps">
       {%- for step in page.steps -%}
+      {%- assign step_text = step.text | default: step -%}
       <li id="step-{{ forloop.index }}">
+        {%- if step.name -%}
         <h3>{{ step.name | escape }}</h3>
-        <p>{{ step.text | escape }}</p>
+        {%- endif -%}
+        <p>{{ step_text | escape }}</p>
       </li>
       {%- endfor -%}
     </ol>
   </section>
+
+  {%- if page.notes -%}
+  <section aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Notes</h2>
+    <p>{{ page.notes | escape }}</p>
+  </section>
+  {%- endif -%}
 
   <p class="recipe-more"><a href="{{ '/cook/' | relative_url }}">All recipes</a></p>
 </article>
@@ -62,7 +75,7 @@ layout: cook
 {
   "@context": "https://schema.org",
   "@type": "Recipe",
-  "name": {{ page.name | jsonify }},
+  "name": {{ page.title | jsonify }},
   "description": {{ page.description | jsonify }},
   "image": {{ recipe_image | jsonify }},
   "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
@@ -70,20 +83,21 @@ layout: cook
     "@type": "Person",
     "name": {{ site.author.name | jsonify }}
   },
-  "recipeYield": {{ page.yield | jsonify }},
-  "prepTime": {{ page.prep_time | jsonify }},
-  "cookTime": {{ page.cook_time | jsonify }},
-  "totalTime": {{ page.total_time | jsonify }},
+  "recipeYield": {{ servings_label | jsonify }},
+  "prepTime": {{ page.prep_time | prepend: "PT" | append: "M" | jsonify }},
+  "cookTime": {{ page.cook_time | prepend: "PT" | append: "M" | jsonify }},
+  "totalTime": {{ page.total_time | prepend: "PT" | append: "M" | jsonify }},
   "recipeCategory": {{ page.category | jsonify }},
   "recipeCuisine": {{ page.cuisine | jsonify }},
   "keywords": {{ page.keywords | jsonify }},
   "recipeIngredient": {{ page.ingredients | jsonify }},
   "recipeInstructions": [
     {%- for step in page.steps -%}
+    {%- assign step_text = step.text | default: step -%}
     {
       "@type": "HowToStep",
-      "name": {{ step.name | jsonify }},
-      "text": {{ step.text | jsonify }},
+      "name": {{ step.name | default: step_text | jsonify }},
+      "text": {{ step_text | jsonify }},
       "url": {{ page.url | absolute_url | append: "#step-" | append: forloop.index | jsonify }}
     }{%- unless forloop.last -%},{%- endunless -%}
     {%- endfor -%}

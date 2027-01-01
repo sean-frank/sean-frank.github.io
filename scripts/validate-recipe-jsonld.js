@@ -3,6 +3,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { checkCookDir, frontMatterBlock, parseFrontMatter } = require("./recipe-standard");
 
 const root = path.resolve(__dirname, "..");
 const siteDir = path.join(root, "_site");
@@ -144,36 +145,37 @@ function validateRecipe(recipe, html, page, errors) {
   }
 }
 
-function frontMatter(text) {
-  const match = text.match(/^---\n([\s\S]*?)\n---/);
-  return match ? match[1] : "";
-}
-
-function field(fm, key) {
-  const match = fm.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
-  return match ? match[1].trim().replace(/^["']|["']$/g, "") : "";
-}
-
 function validateDishes(errors) {
   const cookSrc = path.join(root, "_cook");
   const files = fs.readdirSync(cookSrc).filter((name) => name.endsWith(".md"));
   const dishes = new Map();
   const redirects = {
-    "beef-rice-bowl": "taco-rice-bowl",
-    "beef-taco-bowl": "taco-rice-bowl",
-    "instant-pot-taco-rice-bowl": "taco-rice-bowl",
-    "taco-rice-bowl-roasted": "taco-rice-bowl",
-    "seared-chicken-thighs-rice-broccoli": "chicken-thighs-broccoli-rice",
-    "skillet-chicken-broccoli-rice": "chicken-thighs-broccoli-rice",
-    "skillet-meat-sauce-spaghetti": "one-pot-meat-sauce-spaghetti",
+    "taco-rice-bowl": "beef-taco-rice-bowl",
+    "beef-rice-bowl": "beef-taco-rice-bowl",
+    "beef-taco-bowl": "beef-taco-rice-bowl",
+    "instant-pot-taco-rice-bowl": "beef-taco-rice-bowl",
+    "taco-rice-bowl-roasted": "beef-taco-rice-bowl",
+    "chicken-thighs-broccoli-rice": "chicken-thigh-bowl",
+    "seared-chicken-thighs-rice-broccoli": "chicken-thigh-bowl",
+    "skillet-chicken-broccoli-rice": "chicken-thigh-bowl",
+    "one-pot-meat-sauce-spaghetti": "instant-pot-spaghetti",
+    "skillet-meat-sauce-spaghetti": "instant-pot-spaghetti",
+    "skillet-ny-strip": "seans-steak-dinner",
   };
 
   for (const name of files) {
     const slug = name.replace(/\.md$/, "");
-    const fm = frontMatter(fs.readFileSync(path.join(cookSrc, name), "utf8"));
-    const dish = field(fm, "dish");
+    const text = fs.readFileSync(path.join(cookSrc, name), "utf8");
+    const fm = frontMatterBlock(text);
+    let data = {};
+    try {
+      data = parseFrontMatter(fm);
+    } catch (error) {
+      fail(errors, `${name}: front matter is not valid YAML (${error.message})`);
+    }
+    const dish = data.dish == null ? "" : String(data.dish).trim();
     if (!dish) fail(errors, `${name}: missing required dish field`);
-    if (/^variants:/m.test(fm)) {
+    if (data.variants != null) {
       fail(errors, `${name}: method variants are not allowed; keep one recipe per dish`);
     }
     if (dish) {
@@ -208,6 +210,7 @@ function main() {
     process.exit(1);
   }
   validateDishes(errors);
+  errors.push(...checkCookDir(root));
 
   const pages = walk(cookDir).filter((file) => file.endsWith(".html"));
   const recipePages = [];

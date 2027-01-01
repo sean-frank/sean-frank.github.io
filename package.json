@@ -3,10 +3,11 @@
   "private": true,
   "scripts": {
     "validate:recipes": "node scripts/validate-recipe-jsonld.js",
-    "test:dishes": "node --test tests/recipe-dishes.test.js",
+    "test:dishes": "node --test tests/recipe-dishes.test.js tests/recipe-standard.test.js",
     "test:cook": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "^1.57.0"
+    "@playwright/test": "^1.57.0",
+    "js-yaml": "5.7.0"
   }
 }
