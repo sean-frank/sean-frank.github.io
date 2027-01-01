@@ -1,16 +1,18 @@
 ---
-layout: recipe
 name: One-pot Instant Pot meat sauce spaghetti with roasted broccoli
 description: "One serving of one-pot Instant Pot meat sauce spaghetti with 93/7 ground beef, onion, and Classico Italian Sausage sauce, served with toaster-oven roasted broccoli. Butter only, never seed oils."
 date: 2026-12-16
-today: true
 yield: "1 serving"
 prep_time: PT5M
 cook_time: PT25M
 total_time: PT30M
-category: Dinner
-sitemap: false
-robots: noindex, nofollow
+protein: Beef
+methods:
+  - Instant Pot
+  - Toaster oven
+keywords: weeknight, spaghetti, meat sauce, broccoli, one-pot
+image: /assets/cook/one-pot-meat-sauce-spaghetti.jpg
+image_alt: Meat sauce spaghetti with roasted broccoli
 tools:
   - Toaster oven
   - Instant Pot
@@ -62,4 +64,23 @@ steps:
   - name: Serve
     text: >-
       Serve the spaghetti with the roasted broccoli. About 1 minute.
+variants:
+  - name: Oct 28 Instant Pot spaghetti with leftover browned beef
+    note: Uses 8 oz browned 90/10 beef set aside from the taco bowl, 3 oz spaghetti, and broccoli steamed in the pot. About 20 minutes total.
+    ingredients:
+      - 8 oz browned 90/10 beef
+      - 1/2 onion, diced
+      - 1 cup Classico Italian Sausage sauce
+      - 3 oz dry whole wheat spaghetti, broken in half
+      - 1 cup water
+      - 1 cup frozen broccoli
+      - 1 oz grated cheese
+      - Salted butter, salt, pepper, crushed red pepper
+    steps:
+      - Sauté with a small pat of butter. Cook the onion 3 to 4 minutes. Stir in the beef about 1 minute. Press Cancel.
+      - Add 1 cup water and scrape the bottom clean.
+      - Lay the spaghetti criss-cross, press it under the water, and pour the sauce on top. Do not stir.
+      - Pressure cook High 4 minutes, then quick release.
+      - Stir. Add frozen broccoli, lid on, Keep Warm 3 to 4 minutes. If thin, Sauté 1 to 2 minutes.
+      - Plate with cheese and pepper flakes.
 ---

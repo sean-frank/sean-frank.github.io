@@ -1,0 +1,11 @@
+{
+  "name": "sean-frank-github-io",
+  "private": true,
+  "scripts": {
+    "validate:recipes": "node scripts/validate-recipe-jsonld.js",
+    "test:cook": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

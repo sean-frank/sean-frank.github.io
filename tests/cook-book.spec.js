@@ -1,0 +1,44 @@
+const { test, expect } = require("@playwright/test");
+
+test("HomeView recipe book list, filter, search, and recipe page", async ({ page }) => {
+  await page.goto("/cook/");
+  await expect(page.getByRole("heading", { name: "Recipe book" })).toBeVisible();
+
+  const cards = page.locator("[data-recipe-card]:not([hidden])");
+  await expect(cards.first()).toBeVisible();
+  const total = await cards.count();
+  expect(total).toBeGreaterThan(3);
+
+  await page.getByRole("button", { name: "Chicken" }).click();
+  await expect(page.getByRole("button", { name: "Chicken" })).toHaveAttribute("aria-pressed", "true");
+  const chickenCount = await cards.count();
+  expect(chickenCount).toBeGreaterThan(0);
+  expect(chickenCount).toBeLessThan(total);
+  await expect(page.getByRole("link", { name: /chicken thighs/i }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "All proteins" }).click();
+  await page.getByRole("button", { name: "Instant Pot" }).click();
+  await expect(page.getByRole("link", { name: /spaghetti/i }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "All methods" }).click();
+  await page.getByLabel("Search recipes").fill("NY strip");
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("link", { name: /NY strip/i }).click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("NY strip");
+  await expect(page.getByRole("heading", { name: "Ingredients" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Steps" })).toBeVisible();
+
+  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+  const recipe = JSON.parse(jsonLd);
+  expect(recipe["@type"]).toBe("Recipe");
+  expect(recipe.name).toMatch(/NY strip/);
+  expect(recipe.image).toMatch(/^https:\/\/seanpfrank\.com\//);
+  expect(recipe.author.name).toBe("Sean Frank");
+});
+
+test("/cook/today/ still resolves to the recipe book", async ({ page }) => {
+  await page.goto("/cook/today/");
+  await expect(page).toHaveURL(/\/cook\/$/);
+  await expect(page.getByRole("heading", { name: "Recipe book" })).toBeVisible();
+});

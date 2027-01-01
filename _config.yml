@@ -86,6 +86,9 @@ defaults:
       layout: recipe
       sitemap: false
       robots: "noindex, nofollow"
+      category: Dinner
+      cuisine: American
+      author: Sean Frank
   - scope:
       path: "cook"
     values:
@@ -102,3 +105,10 @@ exclude:
   - Gemfile.lock
   - README.md
   - node_modules
+  - vendor
+  - tests
+  - scripts
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - .github

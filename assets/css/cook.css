@@ -1,0 +1,287 @@
+.cook-body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Inter Fallback", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.cook-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.2rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.cook-brand,
+.cook-back {
+  margin: 0;
+}
+
+.cook-brand a,
+.cook-brand a:visited,
+.cook-back a,
+.cook-back a:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cook-book,
+.recipe {
+  padding: 0.4rem 0.75rem 1rem;
+}
+
+.cook-book h1,
+.recipe h1 {
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.cook-search label,
+.cook-filters legend {
+  display: block;
+  margin: 0 0 0.2rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.cook-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--button-border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.cook-filters {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.cook-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cook-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--button-border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cook-chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.cook-status {
+  margin: 0.4rem 0 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cook-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cook-card {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 72px;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cook-card:visited {
+  color: var(--text);
+}
+
+.cook-card img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.cook-card strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.cook-card span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.cook-empty {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.recipe {
+  max-width: 40rem;
+}
+
+.recipe-summary,
+.recipe-meta,
+.recipe-tools,
+.recipe-tags {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.recipe h2 {
+  margin: 1rem 0 0.45rem;
+  font-size: 1.15rem;
+}
+
+.recipe h3 {
+  font-size: 1.05rem;
+}
+
+.recipe-ingredients,
+.recipe-steps {
+  margin: 0;
+}
+
+.recipe-ingredients {
+  list-style: none;
+  padding: 0;
+}
+
+.recipe-ingredients li {
+  border-bottom: 1px solid var(--border);
+}
+
+.recipe-ingredients label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 44px;
+  padding: 0.55rem 0;
+  cursor: pointer;
+}
+
+.recipe-ingredients input {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0.15em 0 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.recipe-steps {
+  padding-left: 1.4em;
+}
+
+.recipe-steps > li {
+  padding: 0 0 0.85rem 0.25rem;
+}
+
+.recipe-steps h3 {
+  margin: 0 0 0.2rem;
+}
+
+.recipe-steps p,
+.recipe-variant p {
+  margin: 0;
+}
+
+.recipe-photo {
+  display: block;
+  width: 100%;
+  max-height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0.4rem 0 0;
+}
+
+.recipe-variant {
+  margin: 0.8rem 0 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.recipe-more {
+  margin: 0.9rem 0 0;
+}
+
+.recipe-more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+@media (min-width: 700px) {
+  .cook-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-height: 400px) {
+  .cook-search label,
+  .cook-filters legend {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .cook-filters {
+    margin-top: 0.3rem;
+  }
+
+  .cook-chip {
+    min-height: 40px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.85rem;
+  }
+
+  .cook-status {
+    margin-top: 0.25rem;
+  }
+}
