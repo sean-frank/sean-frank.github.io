@@ -3,6 +3,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { checkCookDir } = require("./recipe-standard");
 
 const root = path.resolve(__dirname, "..");
 const siteDir = path.join(root, "_site");
@@ -159,13 +160,17 @@ function validateDishes(errors) {
   const files = fs.readdirSync(cookSrc).filter((name) => name.endsWith(".md"));
   const dishes = new Map();
   const redirects = {
-    "beef-rice-bowl": "taco-rice-bowl",
-    "beef-taco-bowl": "taco-rice-bowl",
-    "instant-pot-taco-rice-bowl": "taco-rice-bowl",
-    "taco-rice-bowl-roasted": "taco-rice-bowl",
-    "seared-chicken-thighs-rice-broccoli": "chicken-thighs-broccoli-rice",
-    "skillet-chicken-broccoli-rice": "chicken-thighs-broccoli-rice",
-    "skillet-meat-sauce-spaghetti": "one-pot-meat-sauce-spaghetti",
+    "taco-rice-bowl": "beef-taco-rice-bowl",
+    "beef-rice-bowl": "beef-taco-rice-bowl",
+    "beef-taco-bowl": "beef-taco-rice-bowl",
+    "instant-pot-taco-rice-bowl": "beef-taco-rice-bowl",
+    "taco-rice-bowl-roasted": "beef-taco-rice-bowl",
+    "chicken-thighs-broccoli-rice": "chicken-thigh-bowl",
+    "seared-chicken-thighs-rice-broccoli": "chicken-thigh-bowl",
+    "skillet-chicken-broccoli-rice": "chicken-thigh-bowl",
+    "one-pot-meat-sauce-spaghetti": "instant-pot-spaghetti",
+    "skillet-meat-sauce-spaghetti": "instant-pot-spaghetti",
+    "skillet-ny-strip": "seans-steak-dinner",
   };
 
   for (const name of files) {
@@ -208,6 +213,7 @@ function main() {
     process.exit(1);
   }
   validateDishes(errors);
+  errors.push(...checkCookDir(root));
 
   const pages = walk(cookDir).filter((file) => file.endsWith(".html"));
   const recipePages = [];

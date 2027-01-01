@@ -4,15 +4,12 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
 {%- assign html_title = page.title -%}
-{%- if page.layout == "recipe" -%}
-  {%- assign html_title = page.name -%}
-{%- endif -%}
 <title>{%- if html_title and html_title != site.title -%}{{ html_title | escape }} | {% endif -%}{{ site.title | escape }}</title>
 {%- if page.layout == "recipe" -%}
 <meta name="description" content="{{ page.description | strip | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:locale" content="{{ site.locale | default: 'en_US' | replace: '-', '_' }}">
-<meta property="og:title" content="{{ page.name | escape }}">
+<meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.description | strip | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">

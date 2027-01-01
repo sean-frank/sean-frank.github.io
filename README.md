@@ -32,36 +32,47 @@ Hidden recipe book for Apple HomeView Start Cooking. Safari can open `/cook/`. T
 
 Keep one recipe per dish, and only the most efficient cooking method for that dish: fewest total minutes, then least hands-on time, then fewest appliances. Do not add a second file or a `variants` block for another method or for leftovers.
 
-Add one Markdown file in `_cook/`. The file name becomes the URL slug (`_cook/weeknight-chili.md` → `/cook/weeknight-chili/`). `_config.yml` already sets `layout: recipe`, `sitemap: false`, and `robots: noindex, nofollow`. The page body is ignored. The card, filters, recipe page, and schema.org Recipe JSON-LD all come from this front matter:
+### Recipe book standard
+
+CI enforces the title and layout rules below. Image content and house style are not checked; CI only requires the path `/assets/cook/<slug>.jpg` and that the file is present.
+
+**Title.** Title Case, including a possessive `'s` (`Sean's Steak Dinner`). 40 characters max. At most 3 parts, split on commas and `&`. No filler words (`easy`, `best`, `quick`, `one-pot`, `with`, `all`). No parentheses, colons, or dashes. The file slug is the kebab-case title (`Sean's Steak Dinner` → `seans-steak-dinner`). A method or appliance name (`Instant Pot`, `skillet`, `air fryer`, `toaster oven`, `microwave`, `oven`, `grill`, `slow cooker`) may appear in the title only when `method` lists that one method and nothing else. `Instant Pot Spaghetti` is valid when the method is only Instant Pot, and invalid when the method also lists skillet.
+
+**Layout, in this order.** `title`, `dish`, `description`, `protein`, `method`, `equipment`, `servings`, `prep_time`, `cook_time`, `total_time`, `ingredients`, `steps`, then optional `notes` and `nutrition`, then `image`, `source`. Extra keys such as `date`, `keywords`, `image_alt`, and `redirect_from` come after `source`. `description` is one plain sentence, 120 characters max. Times are minutes, and `total_time` must equal `prep_time` + `cook_time`. Each ingredient includes a quantity. Each step is imperative, one action, 25 words max, with timers written as `N min`.
+
+A step counts as imperative when it starts with `Do not` / `Don't`, or when its first word is on this allowlist: add, allow, break, brown, check, cook, cover, crisp, dice, drain, flip, fluff, heat, keep, lay, leave, measure, melt, microwave, open, pat, plate, poke, pour, preheat, press, pressure, put, release, rest, rinse, roast, salt, saute, sauté, scoop, scrape, sear, season, serve, set, simmer, skip, slice, sprinkle, start, steam, stir, stop, taste, top, toss, turn, uncover, wait, warm.
+
+Add one Markdown file in `_cook/`. The file name becomes the URL slug (`_cook/beef-chili-bowl.md` → `/cook/beef-chili-bowl/`). `_config.yml` already sets `layout: recipe`, `sitemap: false`, and `robots: noindex, nofollow`. The page body is ignored. The card, filters, recipe page, and schema.org Recipe JSON-LD all come from this front matter.
+
+Full example:
 
 ```yaml
 ---
-name: Weeknight chili
-dish: weeknight-chili
-description: One serving of chili.
-date: 2026-11-18
-yield: "1 serving"
-prep_time: PT10M
-cook_time: PT30M
-total_time: PT40M
+title: Beef Chili Bowl
+dish: beef-chili-bowl
+description: A bowl of beef chili with beans.
 protein: Beef
-methods:
-  - Skillet
-keywords: weeknight, chili
-image: /assets/cook/weeknight-chili.jpg
-image_alt: Bowl of weeknight chili
-tools:
-  - Skillet
+method:
+  - Instant Pot
+equipment:
+  - Instant Pot
+servings: 1
+prep_time: 10
+cook_time: 30
+total_time: 40
 ingredients:
-  - 1 teaspoon salted butter
   - 6 oz ground beef
+  - 1 tsp salted butter
+  - 1 cup beans
 steps:
-  - name: Brown the meat
-    text: Brown the meat in butter for 8 minutes. Start an 8-minute Beef timer.
+  - Melt 1 tsp butter and brown 6 oz ground beef for 8 min.
+  - Add 1 cup beans and simmer 10 min.
+image: /assets/cook/beef-chili-bowl.jpg
+source: Sean Frank
 ---
 ```
 
-Required keys: `name`, `dish`, `description`, `date`, `yield`, `prep_time`, `cook_time`, `total_time`, `protein`, `methods`, `keywords`, `image`, `ingredients`, `steps`. `dish` is a stable id for the dish. CI fails if two recipes share a `dish`, or if a recipe includes `variants`. `protein` is `Beef`, `Chicken`, or `Steak`. `methods` uses `Instant Pot`, `Skillet`, `Toaster oven`, and `Microwave`. `prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). Put a real quantity on ingredients when the source has one. Each step is one action. Put the image file at the `image` path so the JSON-LD URL is `https://seanpfrank.com/...`. Add `nutrition` only when the numbers are known, as `calories`, `proteinContent`, and the other schema.org NutritionInformation fields. If a dish used to live at another `/cook/<slug>/` URL, add that path under `redirect_from`.
+`dish` is a stable id for the dish. CI fails if two recipes share a `dish`, or if a recipe includes `variants`. `protein` is `Beef`, `Chicken`, or `Steak`. `method` uses `Instant Pot`, `Skillet`, `Toaster oven`, and `Microwave`. Put the image file at the `image` path so the JSON-LD URL is `https://seanpfrank.com/...`. Add `nutrition` only when the numbers are known, as `calories`, `proteinContent`, and the other schema.org NutritionInformation fields. If a dish used to live at another `/cook/<slug>/` URL, add that path under `redirect_from` after `source`.
 
 `date` is the day the recipe was written or cooked. `_config.yml` sets `future: true` so a recipe dated later is still published.
 
@@ -72,5 +83,6 @@ JEKYLL_ENV=production bundle exec jekyll build
 npm install
 npx playwright install chromium
 npm run validate:recipes
+npm run test:dishes
 npm run test:cook
 ```
