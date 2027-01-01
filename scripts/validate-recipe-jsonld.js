@@ -144,12 +144,70 @@ function validateRecipe(recipe, html, page, errors) {
   }
 }
 
+function frontMatter(text) {
+  const match = text.match(/^---\n([\s\S]*?)\n---/);
+  return match ? match[1] : "";
+}
+
+function field(fm, key) {
+  const match = fm.match(new RegExp(`^${key}:\\s*(.+)$`, "m"));
+  return match ? match[1].trim().replace(/^["']|["']$/g, "") : "";
+}
+
+function validateDishes(errors) {
+  const cookSrc = path.join(root, "_cook");
+  const files = fs.readdirSync(cookSrc).filter((name) => name.endsWith(".md"));
+  const dishes = new Map();
+  const redirects = {
+    "beef-rice-bowl": "taco-rice-bowl",
+    "beef-taco-bowl": "taco-rice-bowl",
+    "instant-pot-taco-rice-bowl": "taco-rice-bowl",
+    "taco-rice-bowl-roasted": "taco-rice-bowl",
+    "seared-chicken-thighs-rice-broccoli": "chicken-thighs-broccoli-rice",
+    "skillet-chicken-broccoli-rice": "chicken-thighs-broccoli-rice",
+    "skillet-meat-sauce-spaghetti": "one-pot-meat-sauce-spaghetti",
+  };
+
+  for (const name of files) {
+    const slug = name.replace(/\.md$/, "");
+    const fm = frontMatter(fs.readFileSync(path.join(cookSrc, name), "utf8"));
+    const dish = field(fm, "dish");
+    if (!dish) fail(errors, `${name}: missing required dish field`);
+    if (/^variants:/m.test(fm)) {
+      fail(errors, `${name}: method variants are not allowed; keep one recipe per dish`);
+    }
+    if (dish) {
+      if (dishes.has(dish)) {
+        fail(errors, `dish "${dish}" is used by both ${dishes.get(dish)} and ${name}`);
+      } else {
+        dishes.set(dish, name);
+      }
+    }
+    if (redirects[slug]) {
+      fail(errors, `${name}: retired method slug must redirect, not stay as its own recipe`);
+    }
+  }
+
+  for (const [from, to] of Object.entries(redirects)) {
+    const page = path.join(cookDir, from, "index.html");
+    if (!fs.existsSync(page)) {
+      fail(errors, `Missing redirect page for /cook/${from}/`);
+      continue;
+    }
+    const html = fs.readFileSync(page, "utf8");
+    if (!html.includes(`/cook/${to}/`)) {
+      fail(errors, `/cook/${from}/ does not redirect to /cook/${to}/`);
+    }
+  }
+}
+
 function main() {
   const errors = [];
   if (!fs.existsSync(cookDir)) {
     console.error("Build the site first: _site/cook is missing");
     process.exit(1);
   }
+  validateDishes(errors);
 
   const pages = walk(cookDir).filter((file) => file.endsWith(".html"));
   const recipePages = [];

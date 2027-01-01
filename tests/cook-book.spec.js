@@ -7,7 +7,7 @@ test("HomeView recipe book list, filter, search, and recipe page", async ({ page
   const cards = page.locator("[data-recipe-card]:not([hidden])");
   await expect(cards.first()).toBeVisible();
   const total = await cards.count();
-  expect(total).toBeGreaterThan(3);
+  expect(total).toBe(4);
 
   await page.getByRole("button", { name: "Chicken" }).click();
   await expect(page.getByRole("button", { name: "Chicken" })).toHaveAttribute("aria-pressed", "true");
@@ -41,4 +41,21 @@ test("/cook/today/ still resolves to the recipe book", async ({ page }) => {
   await page.goto("/cook/today/");
   await expect(page).toHaveURL(/\/cook\/$/);
   await expect(page.getByRole("heading", { name: "Recipe book" })).toBeVisible();
+});
+
+test("retired method URLs redirect to the surviving dish", async ({ page }) => {
+  const redirects = {
+    "/cook/beef-rice-bowl/": /\/cook\/taco-rice-bowl\/$/,
+    "/cook/beef-taco-bowl/": /\/cook\/taco-rice-bowl\/$/,
+    "/cook/instant-pot-taco-rice-bowl/": /\/cook\/taco-rice-bowl\/$/,
+    "/cook/taco-rice-bowl-roasted/": /\/cook\/taco-rice-bowl\/$/,
+    "/cook/seared-chicken-thighs-rice-broccoli/": /\/cook\/chicken-thighs-broccoli-rice\/$/,
+    "/cook/skillet-chicken-broccoli-rice/": /\/cook\/chicken-thighs-broccoli-rice\/$/,
+    "/cook/skillet-meat-sauce-spaghetti/": /\/cook\/one-pot-meat-sauce-spaghetti\/$/,
+  };
+  for (const [from, to] of Object.entries(redirects)) {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+    await expect(page.getByRole("heading", { name: "Ingredients" })).toBeVisible();
+  }
 });

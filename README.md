@@ -30,11 +30,14 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 Hidden recipe book for Apple HomeView Start Cooking. Safari can open `/cook/`. These pages send `noindex, nofollow`, they are left out of the sitemap and the Atom feed, and nothing on the public site links to them. Do not add a `Disallow` for `/cook/` in `robots.txt`. `/cook/today/` redirects to the recipe book.
 
+Keep one recipe per dish, and only the most efficient cooking method for that dish: fewest total minutes, then least hands-on time, then fewest appliances. Do not add a second file or a `variants` block for another method or for leftovers.
+
 Add one Markdown file in `_cook/`. The file name becomes the URL slug (`_cook/weeknight-chili.md` → `/cook/weeknight-chili/`). `_config.yml` already sets `layout: recipe`, `sitemap: false`, and `robots: noindex, nofollow`. The page body is ignored. The card, filters, recipe page, and schema.org Recipe JSON-LD all come from this front matter:
 
 ```yaml
 ---
 name: Weeknight chili
+dish: weeknight-chili
 description: One serving of chili.
 date: 2026-11-18
 yield: "1 serving"
@@ -55,18 +58,10 @@ ingredients:
 steps:
   - name: Brown the meat
     text: Brown the meat in butter for 8 minutes. Start an 8-minute Beef timer.
-variants:
-  - name: Instant Pot version
-    note: Same chili, cooked in the Instant Pot.
-    ingredients:
-      - 1 teaspoon salted butter
-      - 6 oz ground beef
-    steps:
-      - Brown the meat on Sauté, then pressure cook.
 ---
 ```
 
-Required keys: `name`, `description`, `date`, `yield`, `prep_time`, `cook_time`, `total_time`, `protein`, `methods`, `keywords`, `image`, `ingredients`, `steps`. `protein` is `Beef`, `Chicken`, or `Steak`. `methods` uses `Instant Pot`, `Skillet`, `Toaster oven`, and `Microwave`. `prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). Put a real quantity on ingredients when the source has one. Each step is one action. Put the image file at the `image` path so the JSON-LD URL is `https://seanpfrank.com/...`. `variants` is optional. Add `nutrition` only when the numbers are known, as `calories`, `proteinContent`, and the other schema.org NutritionInformation fields.
+Required keys: `name`, `dish`, `description`, `date`, `yield`, `prep_time`, `cook_time`, `total_time`, `protein`, `methods`, `keywords`, `image`, `ingredients`, `steps`. `dish` is a stable id for the dish. CI fails if two recipes share a `dish`, or if a recipe includes `variants`. `protein` is `Beef`, `Chicken`, or `Steak`. `methods` uses `Instant Pot`, `Skillet`, `Toaster oven`, and `Microwave`. `prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). Put a real quantity on ingredients when the source has one. Each step is one action. Put the image file at the `image` path so the JSON-LD URL is `https://seanpfrank.com/...`. Add `nutrition` only when the numbers are known, as `calories`, `proteinContent`, and the other schema.org NutritionInformation fields. If a dish used to live at another `/cook/<slug>/` URL, add that path under `redirect_from`.
 
 `date` is the day the recipe was written or cooked. `_config.yml` sets `future: true` so a recipe dated later is still published.
 

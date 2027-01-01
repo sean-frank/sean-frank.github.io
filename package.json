@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "validate:recipes": "node scripts/validate-recipe-jsonld.js",
+    "test:dishes": "node --test tests/recipe-dishes.test.js",
     "test:cook": "playwright test"
   },
   "devDependencies": {

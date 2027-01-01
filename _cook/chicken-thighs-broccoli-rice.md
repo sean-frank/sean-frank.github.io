@@ -1,5 +1,6 @@
 ---
-name: Chicken thighs with broccoli in the drippings and leftover rice
+name: Chicken thighs with broccoli and rice
+dish: chicken-broccoli-rice
 description: "One serving of skillet chicken thighs with broccoli sauteed in the drippings over Instant Pot rice. Butter only, never seed oils."
 date: 2026-12-15
 yield: "1 serving"
@@ -9,9 +10,12 @@ total_time: PT30M
 protein: Chicken
 methods:
   - Skillet
-keywords: weeknight, chicken thighs, broccoli, leftover rice
+keywords: weeknight, chicken thighs, broccoli, rice
 image: /assets/cook/chicken-thighs-broccoli-rice.jpg
 image_alt: Skillet chicken thighs with broccoli and rice
+redirect_from:
+  - /cook/seared-chicken-thighs-rice-broccoli/
+  - /cook/skillet-chicken-broccoli-rice/
 tools:
   - Skillet
   - Instant-read thermometer
