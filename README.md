@@ -28,9 +28,9 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 ## Dinner recipes (`/cook/`)
 
-Hidden pages for Apple HomeView Start Cooking. Safari can open them. They send `noindex, nofollow`, they are left out of the sitemap and the Atom feed, and nothing on the public site links to them. Do not add a `Disallow` for `/cook/` in `robots.txt`.
+Hidden recipe book for Apple HomeView. Safari can open `/cook/`, filter or search, open a recipe, and use Start Cooking from the Recipe JSON-LD in the page HTML. Cook pages send `noindex, nofollow`, stay out of the sitemap and Atom feed, and are not linked from the public site. Do not add a `Disallow` for `/cook/` in `robots.txt`. `/cook/today/` redirects to `/cook/`.
 
-Add a Markdown file in `_cook/` (the file name becomes the URL slug). `_config.yml` already sets `layout: recipe`, `sitemap: false`, and `robots: noindex, nofollow` for that collection. The page body is ignored. The visible page and the schema.org Recipe JSON-LD are both rendered from this front matter:
+Add one Markdown file in `_cook/`. The file name is the URL slug. The page, card, protein/method filters, search text, and JSON-LD are all generated from that file. The page body is ignored.
 
 ```yaml
 ---
@@ -38,11 +38,21 @@ name: Weeknight chili
 description: One serving of chili.
 date: 2026-11-18
 today: false
+listed: true
 yield: "1 serving"
 prep_time: PT10M
 cook_time: PT30M
 total_time: PT40M
 category: Dinner
+cuisine: American
+protein: beef
+methods:
+  - skillet
+keywords:
+  - weeknight
+  - chili
+image: /assets/cook/weeknight-chili.png
+image_alt: Bowl of weeknight chili
 tools:
   - skillet
 ingredients:
@@ -50,11 +60,29 @@ ingredients:
 steps:
   - name: Brown the meat
     text: Brown the meat in butter for 8 minutes. Start an 8-minute Beef timer.
+# Optional, only when the source gives numbers:
+# nutrition:
+#   calories: "400 calories"
+# Optional variant links shown on the card and recipe page:
+# variants:
+#   - name: Leftover rice
+#     url: /cook/beef-rice-bowl/
 ---
 ```
 
-`prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). Each step is one action. State durations in plain words, and where a timer helps include a sentence like `Start a 10-minute Name timer`.
+`prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). `image` is a site path; the build turns it into an absolute `https://seanpfrank.com/...` URL. Put a PNG or JPEG at that path. Each step is one action. State durations in plain words, and where a timer helps include a sentence like `Start a 10-minute Name timer`. Do not invent quantities or steps.
 
-`date` is the day that dinner is cooked. `_config.yml` sets `future: true` so a recipe dated later in the week is still published.
+Set `listed: false` on a variant page that should keep its URL but stay off the main card list. `today: true` still marks tonight's recipe on the book.
 
-Set `today: true` on exactly one recipe. `/cook/today/` redirects there (newest `today` recipe if more than one is marked). If none is marked, it redirects to the newest recipe by date. `/cook/` lists every recipe, newest first, so it can be bookmarked.
+`_config.yml` sets `future: true` so a recipe dated later in the week is still published.
+
+## Checks
+
+```bash
+bundle exec jekyll build
+python scripts/validate_recipe_jsonld.py
+python -m pytest tests -m "not e2e"
+python -m pytest tests/e2e -m e2e
+```
+
+CI builds the site, validates every recipe page's JSON-LD, and runs a Playwright journey at 448×364.

@@ -1,16 +1,22 @@
 ---
-layout: recipe
 name: Beef and rice bowl
 description: "One serving of taco-seasoned ground beef with onion and broccoli cooked in the same skillet, over reheated leftover rice, with salsa on top. No new rice batch. Butter only, never seed oils."
 date: 2026-11-25
 today: false
+listed: false
+variant_of: taco-rice-bowl
 yield: "1 serving"
 prep_time: PT3M
 cook_time: PT17M
 total_time: PT20M
 category: Dinner
-sitemap: false
-robots: noindex, nofollow
+cuisine: Mexican-American
+protein: beef
+methods:
+  - skillet
+keywords: weeknight, taco seasoning, broccoli, leftover rice, salsa, butter
+image: /assets/cook/beef-rice-bowl.png
+image_alt: "Beef and rice bowl with taco-seasoned beef, broccoli, leftover rice, and salsa"
 tools:
   - Skillet
 ingredients:

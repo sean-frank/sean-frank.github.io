@@ -1,19 +1,28 @@
 ---
-layout: recipe
 name: Taco rice bowl
 description: "One serving of taco-seasoned ground beef with onion and yellow bell pepper over Instant Pot rice, with broccoli cooked right in the beef skillet so it soaks up the taco seasoning, and salsa on top. The rice batch is larger; freeze the extra in 1/2-cup portions. Butter only, never seed oils."
 date: 2026-11-24
 today: false
+listed: true
 yield: "1 serving"
 prep_time: PT5M
 cook_time: PT20M
 total_time: PT25M
 category: Dinner
-sitemap: false
-robots: noindex, nofollow
+cuisine: Mexican-American
+protein: beef
+methods:
+  - Instant Pot
+  - skillet
+keywords: weeknight, taco seasoning, broccoli, rice, salsa, butter
+image: /assets/cook/taco-rice-bowl.png
+image_alt: "Taco rice bowl with seasoned ground beef, broccoli, rice, and salsa"
 tools:
   - Instant Pot
   - Skillet
+variants:
+  - name: Leftover rice
+    url: /cook/beef-rice-bowl/
 ingredients:
   - 6 oz 93/7 ground beef, thawed in the fridge
   - 1 teaspoon salted butter

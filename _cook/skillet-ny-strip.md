@@ -1,16 +1,23 @@
 ---
-layout: recipe
 name: Skillet NY strip with toaster-oven potato and roasted broccoli
 description: "One serving of skillet NY strip with a toaster-oven potato and roasted broccoli. Start the potato in the microwave, then crisp it in the dual-door toaster oven. Butter only, never seed oils."
 date: 2026-11-15
 today: false
+listed: true
 yield: "1 serving"
 prep_time: PT10M
 cook_time: PT25M
 total_time: PT35M
 category: Dinner
-sitemap: false
-robots: noindex, nofollow
+cuisine: American
+protein: beef
+methods:
+  - skillet
+  - toaster oven
+  - microwave
+keywords: weeknight, steak, potato, broccoli, butter
+image: /assets/cook/skillet-ny-strip.png
+image_alt: "Skillet NY strip steak with potato and roasted broccoli"
 tools:
   - Microwave
   - Dual-door toaster oven

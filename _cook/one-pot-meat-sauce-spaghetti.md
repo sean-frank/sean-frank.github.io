@@ -1,16 +1,22 @@
 ---
-layout: recipe
 name: One-pot Instant Pot meat sauce spaghetti with roasted broccoli
 description: "One serving of one-pot Instant Pot meat sauce spaghetti with 93/7 ground beef, onion, and Classico Italian Sausage sauce, served with toaster-oven roasted broccoli. Butter only, never seed oils."
 date: 2026-12-16
 today: true
+listed: true
 yield: "1 serving"
 prep_time: PT5M
 cook_time: PT25M
 total_time: PT30M
 category: Dinner
-sitemap: false
-robots: noindex, nofollow
+cuisine: Italian-American
+protein: beef
+methods:
+  - Instant Pot
+  - toaster oven
+keywords: weeknight, spaghetti, meat sauce, broccoli, butter
+image: /assets/cook/one-pot-meat-sauce-spaghetti.png
+image_alt: "Meat sauce spaghetti with roasted broccoli"
 tools:
   - Toaster oven
   - Instant Pot

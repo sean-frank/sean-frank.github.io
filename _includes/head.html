@@ -55,7 +55,9 @@
 {%- if page.url == "/" -%}
 <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono-eyebrow.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 {%- endif -%}
+{%- unless page.layout == "recipe" or page.layout == "cook" -%}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{%- endunless -%}
 {%- if page.syntax -%}
 <link rel="stylesheet" href="{{ '/assets/css/syntax.css' | relative_url }}">
 {%- endif -%}

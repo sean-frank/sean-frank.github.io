@@ -86,6 +86,7 @@ defaults:
       layout: recipe
       sitemap: false
       robots: "noindex, nofollow"
+      listed: true
   - scope:
       path: "cook"
     values:
@@ -102,3 +103,8 @@ exclude:
   - Gemfile.lock
   - README.md
   - node_modules
+  - scripts
+  - tests
+  - requirements-dev.txt
+  - pytest.ini
+  - .github

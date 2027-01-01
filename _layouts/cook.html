@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+  {% include head.html %}
+  <link rel="stylesheet" href="{{ '/assets/css/cook.css' | relative_url }}">
+</head>
+<body class="cook-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="cook-header">
+    <div class="cook-wrap cook-header-bar">
+      <a class="cook-wordmark" href="{{ '/cook/' | relative_url }}"{% if page.url == "/cook/" %} aria-current="page"{% endif %}>Recipes</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="cook-wrap">
+      {{ content }}
+    </div>
+  </main>
+  {%- if page.layout == "recipe" or page.url == "/cook/" -%}
+  <script src="{{ '/assets/js/cook.js' | relative_url }}" defer></script>
+  {%- endif -%}
+</body>
+</html>

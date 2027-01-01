@@ -1,27 +1,74 @@
 ---
-layout: default
+layout: cook
 title: Recipes
 description: "Dinner recipes Sean cooks at home."
 permalink: /cook/
 sitemap: false
 robots: noindex, nofollow
 ---
-<div class="page recipe-index">
+{%- assign recipes = site.cook | sort: "name" -%}
+<div class="recipe-index">
   <h1>Recipes</h1>
-  <p class="role">Newest first. <a href="{{ '/cook/today/' | relative_url }}">Tonight</a> opens the recipe marked today.</p>
-  {%- assign recipes = site.cook | sort: "date" | reverse -%}
-  {%- if recipes.size == 0 -%}
-  <p class="empty">No recipes yet.</p>
-  {%- else -%}
-  <ul class="post-list">
+  <p class="recipe-lead">Pick a recipe, then use Safari Start Cooking.</p>
+
+  <form class="recipe-search" role="search" action="{{ '/cook/' | relative_url }}" method="get">
+    <label for="recipe-search">Search recipes</label>
+    <input id="recipe-search" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Name, ingredient, or method">
+  </form>
+
+  <div class="recipe-filters">
+    <fieldset>
+      <legend>Protein</legend>
+      <div class="recipe-filter-row" id="protein-filters" data-filter-group="protein">
+        <button type="button" class="recipe-filter" data-filter-value="" aria-pressed="true">Any protein</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Method</legend>
+      <div class="recipe-filter-row" id="method-filters" data-filter-group="method">
+        <button type="button" class="recipe-filter" data-filter-value="" aria-pressed="true">Any method</button>
+      </div>
+    </fieldset>
+  </div>
+
+  <p class="recipe-count" id="recipe-count" aria-live="polite"></p>
+
+  {%- assign listed_count = 0 -%}
+  <ul class="recipe-cards">
     {%- for recipe in recipes -%}
-    <li>
+      {%- if recipe.listed != false -%}
+      {%- assign listed_count = listed_count | plus: 1 -%}
+      {%- assign method_text = recipe.methods | join: "|" -%}
+      {%- assign ingredient_text = recipe.ingredients | join: " " -%}
+      {%- assign keyword_text = recipe.keywords | join: " " -%}
+      {%- assign search_text = recipe.name | append: " " | append: recipe.description | append: " " | append: recipe.protein | append: " " | append: method_text | append: " " | append: ingredient_text | append: " " | append: keyword_text | downcase -%}
+    <li class="recipe-card"
+        data-protein="{{ recipe.protein | escape }}"
+        data-method="{{ method_text | escape }}"
+        data-search="{{ search_text | escape }}">
       <a href="{{ recipe.url | relative_url }}">
-        <span>{{ recipe.name | escape }}{%- if recipe.today %} <span class="recipe-tonight">Tonight</span>{%- endif -%}</span>
-        <time datetime="{{ recipe.date | date_to_xmlschema }}">{{ recipe.date | date: "%B %-d, %Y" }}</time>
+        {%- if recipe.image -%}
+        <img src="{{ recipe.image | relative_url }}" alt="{{ recipe.image_alt | default: recipe.name | escape }}" width="1200" height="900">
+        {%- endif -%}
+        <span class="recipe-card-body">
+          <span class="recipe-card-title">{{ recipe.name | escape }}{%- if recipe.today %} <span class="recipe-tonight">Tonight</span>{%- endif -%}</span>
+          <span class="recipe-card-meta">{{ recipe.protein | escape }} · {{ recipe.methods | join: ", " | escape }}</span>
+        </span>
       </a>
+      {%- if recipe.variants and recipe.variants.size > 0 -%}
+      <p class="recipe-card-variants">
+        {%- for variant in recipe.variants -%}
+        <a href="{{ variant.url | relative_url }}">{{ variant.name | escape }}</a>
+        {%- endfor -%}
+      </p>
+      {%- endif -%}
     </li>
+      {%- endif -%}
     {%- endfor -%}
   </ul>
+  {%- if listed_count == 0 -%}
+  <p class="empty">No recipes yet.</p>
   {%- endif -%}
+  <p class="empty recipe-empty-filter" hidden>No recipes match that search or filter.</p>
 </div>
