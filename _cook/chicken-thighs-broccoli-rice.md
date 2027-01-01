@@ -1,7 +1,7 @@
 ---
-name: Seared chicken thighs with rice and broccoli
+name: Seared chicken thighs, rice and broccoli
 dish: chicken-broccoli-rice
-description: "One serving of chicken thighs seared in the Instant Pot, with microwave rice and toaster-oven roasted broccoli. About 25 to 30 minutes total."
+description: "Seared chicken thighs, rice, and broccoli. Total time about 25-30 min."
 date: 2026-11-04
 yield: "1 serving"
 prep_time: PT5M
@@ -12,7 +12,7 @@ methods:
   - Instant Pot
   - Toaster oven
   - Microwave
-keywords: weeknight, chicken thighs, broccoli, microwave rice
+keywords: weeknight, chicken thighs, broccoli, rice
 image: /assets/cook/chicken-thighs-broccoli-rice.jpg
 image_alt: Seared chicken thighs with rice and broccoli
 redirect_from:
@@ -23,34 +23,30 @@ tools:
   - Toaster oven
   - Microwave
 ingredients:
-  - 10 oz chicken thighs, thawed in the fridge
-  - 3 Tbsp rice
-  - 6 Tbsp water
+  - 10 oz chicken thighs (thawed in fridge)
+  - 3 Tbsp rice + 6 Tbsp water
   - 2 cups frozen broccoli
   - 1 tsp salted butter
   - Garlic powder, salt, pepper, crushed red pepper
 steps:
-  - name: Preheat the oven
+  - name: Preheat the toaster oven
     text: Preheat the toaster oven to 425°F.
-  - name: Microwave the rice
+  - name: Cook the rice
     text: >-
-      Rinse 3 Tbsp rice. Put it in a microwave-safe bowl with 6 Tbsp water,
-      loosely covered. Microwave on High 4 to 5 minutes to a boil, then at
-      50% power for 10 minutes. Rest covered 5 minutes, then fluff.
+      Rinse 3 Tbsp rice. Microwave-safe bowl, 6 Tbsp water, loosely covered.
+      High 4-5 min to a boil, then 50% power 10 min. Rest covered 5 min, fluff.
   - name: Roast the broccoli
     text: >-
-      Toss 2 cups frozen broccoli with salt, pepper, and garlic powder.
-      Roast at 425°F about 15 minutes, flipping halfway.
-  - name: Season the chicken
+      Toss 2 cups frozen broccoli with salt, pepper and garlic powder. Roast
+      at 425°F about 15 min, flip halfway.
+  - name: Season the thighs
     text: >-
-      About 3 minutes after the broccoli goes in, pat the thighs dry and
-      season with garlic powder, salt, pepper, and crushed red pepper.
+      About 3 min after the broccoli goes in: pat the thighs dry and season
+      with garlic powder, salt, pepper and crushed red pepper.
   - name: Sear the thighs
     text: >-
-      Set the Instant Pot to Sauté (Normal), lid off. Melt 1 tsp butter.
-      Sear the thighs 5 to 6 minutes a side without moving them, until
-      165°F inside.
+      Instant Pot on Sauté (Normal), lid off: melt 1 tsp butter. Sear thighs
+      5-6 min a side without moving them, until 165°F inside.
   - name: Rest and plate
-    text: >-
-      Rest the chicken 3 minutes. Plate it over the rice with the broccoli.
+    text: Rest the chicken 3 min. Plate it over the rice with the broccoli.
 ---

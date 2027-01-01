@@ -1,7 +1,7 @@
 ---
-name: NY strip with potato and broccoli
+name: NY strip, potato and broccoli
 dish: ny-strip-potato-broccoli
-description: "NY strip with a microwave potato crisped in the toaster oven and roasted broccoli. About 30 minutes total."
+description: "NY strip, potato, and broccoli. About 30 minutes total."
 date: 2026-11-08
 yield: "1 serving"
 prep_time: PT5M
@@ -32,18 +32,18 @@ steps:
       both sides with salt, pepper, and garlic powder.
   - name: Microwave the potato
     text: >-
-      Poke the potato all over with a fork. Microwave on High 5 minutes,
-      flip, then 3 to 5 minutes more until a fork slides in easily.
+      Poke the potato all over with a fork. Microwave on High 5 minutes, flip,
+      then 3 to 5 minutes more until a fork slides in easily.
   - name: Roast the broccoli
     text: >-
-      Toss 2 cups frozen broccoli with salt, pepper, and garlic powder. No
-      extra butter. Roast it in the right door at 425°F for about 15 minutes,
-      flipping halfway, until tender with browned edges.
+      Toss 2 cups frozen broccoli (straight from the freezer is fine) with
+      salt, pepper, and garlic powder. No extra butter. Roast it in the right
+      door at 425°F for about 15 minutes, flipping halfway, until tender with
+      browned edges.
   - name: Crisp the potato
     text: >-
       When the potato is tender, salt it and crisp it in the left door at
-      425°F for 10 to 12 minutes. It can roast at the same time as the
-      broccoli.
+      425°F for 10 to 12 minutes. It can roast at the same time as the broccoli.
   - name: Sear the steak
     text: >-
       Heat a skillet on medium-high for 3 minutes, then add the 1/2 Tbsp
