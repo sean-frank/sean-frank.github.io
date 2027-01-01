@@ -1,27 +1,66 @@
 ---
-layout: default
-title: Recipes
+layout: cook
+title: Recipe book
 description: "Dinner recipes Sean cooks at home."
 permalink: /cook/
 sitemap: false
 robots: noindex, nofollow
 ---
-<div class="page recipe-index">
-  <h1>Recipes</h1>
-  <p class="role">Newest first. <a href="{{ '/cook/today/' | relative_url }}">Tonight</a> opens the recipe marked today.</p>
-  {%- assign recipes = site.cook | sort: "date" | reverse -%}
+{%- assign recipes = site.cook | sort: "name" -%}
+<div class="cook-book">
+  <h1>Recipe book</h1>
+
+  <form id="cook-filters" class="cook-toolbar" role="search" aria-label="Find a recipe">
+    <div class="cook-search">
+      <label for="recipe-search">Search recipes</label>
+      <input id="recipe-search" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Chicken, Instant Pot, salsa">
+    </div>
+
+    <fieldset class="cook-filters">
+      <legend>Protein</legend>
+      <div class="cook-chip-row">
+        <button type="button" class="cook-chip" data-filter-group="protein" data-filter-value="all" aria-pressed="true">All proteins</button>
+        <button type="button" class="cook-chip" data-filter-group="protein" data-filter-value="beef" aria-pressed="false">Beef</button>
+        <button type="button" class="cook-chip" data-filter-group="protein" data-filter-value="chicken" aria-pressed="false">Chicken</button>
+        <button type="button" class="cook-chip" data-filter-group="protein" data-filter-value="steak" aria-pressed="false">Steak</button>
+      </div>
+    </fieldset>
+
+    <fieldset class="cook-filters">
+      <legend>Method</legend>
+      <div class="cook-chip-row">
+        <button type="button" class="cook-chip" data-filter-group="method" data-filter-value="all" aria-pressed="true">All methods</button>
+        <button type="button" class="cook-chip" data-filter-group="method" data-filter-value="instant pot" aria-pressed="false">Instant Pot</button>
+        <button type="button" class="cook-chip" data-filter-group="method" data-filter-value="skillet" aria-pressed="false">Skillet</button>
+        <button type="button" class="cook-chip" data-filter-group="method" data-filter-value="toaster oven" aria-pressed="false">Toaster oven</button>
+        <button type="button" class="cook-chip" data-filter-group="method" data-filter-value="microwave" aria-pressed="false">Microwave</button>
+      </div>
+    </fieldset>
+  </form>
+
+  <p id="recipe-status" class="cook-status" role="status">{{ recipes.size }} recipes</p>
+
   {%- if recipes.size == 0 -%}
   <p class="empty">No recipes yet.</p>
   {%- else -%}
-  <ul class="post-list">
+  <ul class="cook-cards">
     {%- for recipe in recipes -%}
-    <li>
-      <a href="{{ recipe.url | relative_url }}">
-        <span>{{ recipe.name | escape }}{%- if recipe.today %} <span class="recipe-tonight">Tonight</span>{%- endif -%}</span>
-        <time datetime="{{ recipe.date | date_to_xmlschema }}">{{ recipe.date | date: "%B %-d, %Y" }}</time>
+    {%- assign method_attr = recipe.methods | join: "|" | downcase -%}
+    {%- capture search_blob -%}{{ recipe.name }} {{ recipe.description }} {{ recipe.protein }} {{ recipe.methods | join: " " }} {{ recipe.ingredients | join: " " }} {{ recipe.keywords }}{%- endcapture -%}
+    <li data-recipe-card
+        data-protein="{{ recipe.protein | downcase | escape }}"
+        data-methods="{{ method_attr | escape }}"
+        data-search="{{ search_blob | strip | escape }}">
+      <a class="cook-card" href="{{ recipe.url | relative_url }}">
+        <img src="{{ recipe.image | relative_url }}" alt="" width="72" height="54">
+        <span>
+          <strong>{{ recipe.name | escape }}</strong>
+          <span>{{ recipe.protein | escape }} · {{ recipe.methods | join: ", " | escape }} · {{ recipe.yield | escape }}</span>
+        </span>
       </a>
     </li>
     {%- endfor -%}
   </ul>
+  <p id="recipe-empty" class="cook-empty" hidden>No recipes match that search or filter.</p>
   {%- endif -%}
 </div>

@@ -1,0 +1,28 @@
+name: Recipe book checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "cursor/**"
+
+jobs:
+  recipe-book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+      - name: Build the site
+        run: bundle install && JEKYLL_ENV=production bundle exec jekyll build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Validate recipe JSON-LD
+        run: npm run validate:recipes
+      - name: HomeView recipe book
+        run: npm run test:cook

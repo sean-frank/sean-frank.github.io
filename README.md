@@ -28,33 +28,54 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 ## Dinner recipes (`/cook/`)
 
-Hidden pages for Apple HomeView Start Cooking. Safari can open them. They send `noindex, nofollow`, they are left out of the sitemap and the Atom feed, and nothing on the public site links to them. Do not add a `Disallow` for `/cook/` in `robots.txt`.
+Hidden recipe book for Apple HomeView Start Cooking. Safari can open `/cook/`. These pages send `noindex, nofollow`, they are left out of the sitemap and the Atom feed, and nothing on the public site links to them. Do not add a `Disallow` for `/cook/` in `robots.txt`. `/cook/today/` redirects to the recipe book.
 
-Add a Markdown file in `_cook/` (the file name becomes the URL slug). `_config.yml` already sets `layout: recipe`, `sitemap: false`, and `robots: noindex, nofollow` for that collection. The page body is ignored. The visible page and the schema.org Recipe JSON-LD are both rendered from this front matter:
+Add one Markdown file in `_cook/`. The file name becomes the URL slug (`_cook/weeknight-chili.md` → `/cook/weeknight-chili/`). `_config.yml` already sets `layout: recipe`, `sitemap: false`, and `robots: noindex, nofollow`. The page body is ignored. The card, filters, recipe page, and schema.org Recipe JSON-LD all come from this front matter:
 
 ```yaml
 ---
 name: Weeknight chili
 description: One serving of chili.
 date: 2026-11-18
-today: false
 yield: "1 serving"
 prep_time: PT10M
 cook_time: PT30M
 total_time: PT40M
-category: Dinner
+protein: Beef
+methods:
+  - Skillet
+keywords: weeknight, chili
+image: /assets/cook/weeknight-chili.jpg
+image_alt: Bowl of weeknight chili
 tools:
-  - skillet
+  - Skillet
 ingredients:
   - 1 teaspoon salted butter
+  - 6 oz ground beef
 steps:
   - name: Brown the meat
     text: Brown the meat in butter for 8 minutes. Start an 8-minute Beef timer.
+variants:
+  - name: Instant Pot version
+    note: Same chili, cooked in the Instant Pot.
+    ingredients:
+      - 1 teaspoon salted butter
+      - 6 oz ground beef
+    steps:
+      - Brown the meat on Sauté, then pressure cook.
 ---
 ```
 
-`prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). Each step is one action. State durations in plain words, and where a timer helps include a sentence like `Start a 10-minute Name timer`.
+Required keys: `name`, `description`, `date`, `yield`, `prep_time`, `cook_time`, `total_time`, `protein`, `methods`, `keywords`, `image`, `ingredients`, `steps`. `protein` is `Beef`, `Chicken`, or `Steak`. `methods` uses `Instant Pot`, `Skillet`, `Toaster oven`, and `Microwave`. `prep_time`, `cook_time`, and `total_time` are ISO 8601 durations (`PT10M`, `PT1H`, `PT1H30M`). Put a real quantity on ingredients when the source has one. Each step is one action. Put the image file at the `image` path so the JSON-LD URL is `https://seanpfrank.com/...`. `variants` is optional. Add `nutrition` only when the numbers are known, as `calories`, `proteinContent`, and the other schema.org NutritionInformation fields.
 
-`date` is the day that dinner is cooked. `_config.yml` sets `future: true` so a recipe dated later in the week is still published.
+`date` is the day the recipe was written or cooked. `_config.yml` sets `future: true` so a recipe dated later is still published.
 
-Set `today: true` on exactly one recipe. `/cook/today/` redirects there (newest `today` recipe if more than one is marked). If none is marked, it redirects to the newest recipe by date. `/cook/` lists every recipe, newest first, so it can be bookmarked.
+Local checks after a build:
+
+```bash
+JEKYLL_ENV=production bundle exec jekyll build
+npm install
+npx playwright install chromium
+npm run validate:recipes
+npm run test:cook
+```
