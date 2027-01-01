@@ -73,6 +73,27 @@ def test_list_filter_search_and_open_recipe(homeview: Page) -> None:
     assert recipe["recipeInstructions"][0]["@type"] == "HowToStep"
 
 
+def test_homeview_filters_stay_inside_the_viewport(homeview: Page) -> None:
+    metrics = homeview.evaluate(
+        """() => {
+          const row = document.getElementById('method-filters');
+          const toaster = [...row.querySelectorAll('button')].find((button) =>
+            button.textContent.includes('Toaster')
+          );
+          const box = toaster.getBoundingClientRect();
+          return {
+            scrollWidth: document.documentElement.scrollWidth,
+            clientWidth: document.documentElement.clientWidth,
+            toasterRight: box.right,
+            toasterLeft: box.left,
+          };
+        }"""
+    )
+    assert metrics["scrollWidth"] == metrics["clientWidth"]
+    assert metrics["toasterLeft"] >= 0
+    assert metrics["toasterRight"] <= 448
+
+
 def test_today_redirects_to_the_book(page: Page, live_server: str) -> None:
     page.set_viewport_size(HOMEVIEW)
     page.goto(live_server + "/cook/today/", wait_until="domcontentloaded")

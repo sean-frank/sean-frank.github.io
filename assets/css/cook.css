@@ -35,6 +35,8 @@
 html,
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, sans-serif;
@@ -76,6 +78,7 @@ a:visited {
 
 .cook-wrap {
   width: min(720px, calc(100% - 16px));
+  max-width: 100%;
   margin-inline: auto;
 }
 
@@ -165,21 +168,18 @@ a:visited {
   margin: 0;
   padding: 0;
   border: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .recipe-filter-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
+  max-width: 100%;
 }
 
 @media (max-width: 480px), (max-height: 420px) {
-  .recipe-filter-row {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.15rem;
-  }
-
   .recipe-count {
     margin-top: 0.2rem;
     font-size: 0.85rem;
